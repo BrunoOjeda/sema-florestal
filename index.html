@@ -978,7 +978,7 @@ function renderAlertas(){
   const lista = [];
   if (hj <= '2026-10-14') lista.push(['Inscrições até 14/10', 'Até 16 h, horário de MT, no site da Cesgranrio.']);
   if (hj <= '2026-12-08') lista.push(['Cartão de confirmação em 08/12', 'Traz o local de prova. Dúvidas sobre local: 08 a 11/12.']);
-  if (hj <= '2026-12-13') lista.push(['Sem calculadora', 'Treine √3, pu e fasores à mão desde já.']);
+  if (hj <= '2026-12-13') lista.push(['Sem calculadora', 'Treine à mão: área basal, volume por Smalian e fator de forma, escala de mapas e juros compostos.']);
   for (const [t, d] of lista) box.append(el('div', {class: 'alerta'}, el('strong', {text: t}), d));
 }
 function renderKPIs(){
@@ -1160,11 +1160,11 @@ function montarPrompt(t, sub, letra, origem){
   }
   L.push('');
   L.push('Regras:');
-  L.push('- A questão é autocontida em texto, sem figura. Se houver circuito, descreva-o em palavras: elementos, ligações e valores.');
-  L.push('- Use texto puro com Unicode (√3, Ω, ∠30°, j, ², ₁, π, ω, ≈, ×). Não use LaTeX nem Markdown.');
+  L.push('- A questão é autocontida em texto, sem figura. Se houver tabela ou dados de campo, apresente-os no próprio texto.');
+  L.push('- Use texto puro com Unicode (π, ², ³, √, ≈, ×, m³/ha). Não use LaTeX nem Markdown.');
   L.push('- Escolha números que permitam fazer as contas à mão.');
   L.push('- Resolva a questão antes de escrever as alternativas e confira cada conta.');
-  L.push('- Os distratores vêm de erros típicos: esquecer √3, confundir valores de fase e de linha, usar valor de pico no lugar do eficaz, trocar sinal, confundir prazos, competências ou artigos da lei etc.');
+  L.push('- Os distratores vêm de erros típicos: confundir diâmetro com raio, esquecer a conversão de centímetros para metros, confundir volume sólido e estéreo, trocar sinal, confundir prazos, competências ou artigos da lei etc.');
   L.push('- Em legislação, cobre só dispositivos que você conhece com segurança na redação vigente e cite o artigo na resolução. Se não tiver segurança sobre o subtópico pedido, escolha outro dispositivo do mesmo tópico que você conheça bem.');
   if (t.id === 'portugues') L.push('- Para Língua Portuguesa, escreva um trecho curto de sua autoria (até 8 linhas) no enunciado e faça a pergunta sobre ele.');
   L.push('- A alternativa correta deve ser a letra ' + letra + '.');
@@ -1401,7 +1401,7 @@ async function explicarBanco(q, escolha, acertou){
   if (acertou) L.push('O candidato acertou. Confirme a lógica de forma breve.');
   else if (LETRAS.includes(escolha)) L.push('O candidato marcou ' + escolha + '. Explique onde ele errou e o caminho até o gabarito.');
   else L.push('O candidato deixou a questão em branco no simulado. Explique o caminho até o gabarito, destacando o conceito que ele precisa dominar.');
-  L.push('Regras: texto puro com Unicode (√3, Ω, ∠30°, ², ₁, π, ω, ≈); nada de LaTeX ou Markdown. Contas à mão, passo a passo e curtas. Explique o raciocínio que leva ao gabarito oficial. Se a questão cita norma que mudou desde a prova, avise. Se você discordar do gabarito oficial ou faltar informação, explique mesmo assim o raciocínio da banca e registre a dúvida no campo "ressalva".');
+  L.push('Regras: texto puro com Unicode (π, ², ³, √, ≈, m³/ha); nada de LaTeX ou Markdown. Contas à mão, passo a passo e curtas. Explique o raciocínio que leva ao gabarito oficial. Se a questão cita norma que mudou desde a prova, avise. Se você discordar do gabarito oficial ou faltar informação, explique mesmo assim o raciocínio da banca e registre a dúvida no campo "ressalva".');
   L.push('Responda somente com JSON: {"principio": "princípio, fórmula ou dispositivo cobrado, em uma linha", "onde_errou": "' + (acertou ? '' : 'por que a alternativa marcada está errada') + '", "resolucao": ["passo 1", "passo 2", "..."], "dica": "uma frase para lembrar na prova", "ressalva": ""}');
   const opts = {modelTier: estado.qualidade === 'complex' ? 'complex' : 'default'};
   if (imagem) opts.images = imagem;
